@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move package &apos;org.jsp.merchant.controller&apos; to &apos;hibernate-template-Admin-app/src/main/java&apos;&#x0D;&#x0A;- Original project: &apos;hibernate-template-Merchant-app&apos;&#x0D;&#x0A;- Destination element: &apos;hibernate-template-Admin-app/src/main/java&apos;&#x0D;&#x0A;- Original element: &apos;hibernate-template-Merchant-app/src/main/java/org.jsp.merchant.controller&apos;&#x0D;&#x0A;- Update references to refactored element" description="Move package" destination="=hibernate-template-Admin-app/src\/main\/java" element1="/src\/main\/java&lt;org.jsp.merchant.controller" flags="589830" fragments="1" id="org.eclipse.jdt.ui.move" policy="org.eclipse.jdt.ui.movePackages" stamp="1718344134686" version="1.0"/>
+</session>

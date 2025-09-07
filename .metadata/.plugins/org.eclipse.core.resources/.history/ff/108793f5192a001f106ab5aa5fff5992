@@ -1,0 +1,5 @@
+package org.jsp.merchantapp.controller;
+
+public class MerchantController {
+
+}

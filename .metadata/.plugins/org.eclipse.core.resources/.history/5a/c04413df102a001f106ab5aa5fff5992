@@ -1,0 +1,29 @@
+package org.jsp.admin.controller;
+
+import java.util.Scanner;
+
+import org.jsp.admin.dao.AdminDao;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class AdminController {
+	static AdminDao adminDao;
+	static Scanner s = new Scanner(System.in);
+	
+	static {
+		ApplicationContext context = new ClassPathXmlApplicationContext();
+		adminDao = context.getBean(AdminDao.class);
+	}
+	
+
+//	static MerchantDao merchantDao;
+//	static Scanner s = new Scanner(System.in);
+//	
+//	static {
+//		ApplicationContext context = new ClassPathXmlApplicationContext("merchant-cfg.xml");
+//		
+//		merchantDao = context.getBean(MerchantDao.class);
+//	}
+
+}

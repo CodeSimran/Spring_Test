@@ -1,0 +1,5 @@
+package org.jsp.customerorderapp.dao;
+
+public class AddressDao {
+
+}

@@ -1,0 +1,5 @@
+package org.jsp.merchantapp.dao;
+
+public class MerchantDao {
+
+}

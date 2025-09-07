@@ -1,0 +1,102 @@
+package org.jsp.admin.controller;
+
+import java.util.Scanner;
+
+import org.jsp.admin.dao.AdminDao;
+import org.jsp.admin.dto.Admin;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class AdminController {
+	static AdminDao adminDao;
+	static Scanner s = new Scanner(System.in);
+	
+	static {
+		ApplicationContext context = new ClassPathXmlApplicationContext("admin-cfg.xml");
+		adminDao = context.getBean(AdminDao.class);
+	}
+	
+	public static void main(String[] args) {
+		System.out.println("1.Save Admin");
+		System.out.println("2.Update Admin");
+		System.out.println("3.Find Admin by id");
+	
+		System.out.println("Enter your choice:");
+		switch(s.nextInt()) {
+		case 1:{
+			save();
+			
+			break;
+		}
+		case 2:{
+//			update();
+			break;
+		}
+		case 3:{
+//			findById();
+			break;
+		}
+		
+		default:{
+			System.err.println("Invalid Choice");
+			break;
+		}
+		}
+		
+	
+	}
+
+	public static void save() {
+		System.out.println("Enter the name ,phone,email,password to add Admin");
+		Admin m = new Admin();
+		m.setName(s.next());
+		m.setPhone(s.nextLong());
+		m.setEmail(s.next());
+		m.setPassword(s.next());
+		m = adminDao.saveAdmin(m);
+		
+		
+		
+	}
+	
+
+//		m = merchantDao.saveMerchant(m);
+//		System.out.println("Merchant Added with id: "+m.getId());
+//	}
+//	public static void update() {
+//		System.out.println("Enter the id to update Merchant Details");
+//		int merchant_id = s.nextInt();
+//		System.out.println("Enter the name,phone,gst,email,password to add Merchant");
+//		Merchant m = new Merchant();
+//		m.setId(merchant_id);
+//		m.setName(s.next());
+//		m.setPhone(s.nextLong());
+//		m.setEmail(s.next());
+//		m.setGst_number(s.next());
+//		m.setPassword(s.next());
+//		m = merchantDao.updateMerchant(m);
+//		if(m != null) {
+//			System.out.println("Merchant Updated with Id: "+m.getId());
+//		}
+//		else {
+//			System.out.println("Invalid Merchant Id");
+//		}
+//	}
+//	public static void findById() {
+//		System.out.println("Enter the Merchant id to find Merchant");
+//		int id = s.nextInt();
+//		Merchant m = merchantDao.findById(id);
+//		if(m != null) {
+//			System.out.println("Merchant Id: "+m.getId());
+//			System.out.println("Merchant Name: "+m.getName());
+//			System.out.println("Phone: "+m.getPhone());
+//			System.out.println("Email: "+m.getEmail());
+//			System.out.println("GST number: "+m.getGst_number());
+//		}else {
+//			System.err.println("Invalid Merchant Id");
+//		}
+//	}
+//	
+
+
+}

@@ -1,0 +1,13 @@
+
+Jun 14, 2024 08:31:26.70 NEW SESSION
+Jun 14, 2024 08:31:26.70 Created TensorFlow Lite XNNPACK delegate for CPU.
+
+Jun 14, 2024 09:02:29.07 NEW SESSION
+Jun 14, 2024 09:02:29.07 Created TensorFlow Lite XNNPACK delegate for CPU.
+
+Jun 14, 2024 12:42:09.27 NEW SESSION
+Jun 14, 2024 12:42:09.27 Created TensorFlow Lite XNNPACK delegate for CPU.
+Jun 14, 2024 12:47:18.77 [10492:9428:0614/124718.775:ERROR:connection_factory_impl.cc(434)] Failed to connect to MCS endpoint with error -105
+Jun 14, 2024 12:47:20.35 [10492:16304:0614/124720.356:ERROR:device_event_log_impl.cc(195)] [12:47:20.356] USB: usb_service_win.cc:105 SetupDiGetDeviceProperty({{A45C254E-DF1C-4EFD-8020-67D146A850E0}, 6}) failed: Element not found. (0x490)
+Jun 14, 2024 12:47:20.89 [10492:9428:0614/124720.891:ERROR:connection_factory_impl.cc(434)] Failed to connect to MCS endpoint with error -106
+Jun 14, 2024 14:02:13.02 [10492:9428:0614/140213.024:ERROR:connection_factory_impl.cc(483)] ConnectionHandler failed with net error: -2

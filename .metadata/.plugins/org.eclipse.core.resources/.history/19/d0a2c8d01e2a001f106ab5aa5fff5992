@@ -1,0 +1,39 @@
+package org.jsp.customerorderapp.dto;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+
+@Entity
+public class Address {
+	  @Id
+	  @GeneratedValue(strategy = GenerationType.IDENTITY)
+	  private int id;
+	  @Column(nullable = false)
+	  private String housenum;
+	  @Column(nullable = false)
+	  private String building;
+	  @Column(nullable = false)
+	  private String land;
+	  @Column(nullable = false)
+	  private String city;
+	  @Column(nullable = false)
+	  private String state;
+	  @Column(nullable = false)
+	  private String country;
+	  @Column(nullable = false)
+	  private int pincode;
+	  
+	  @ManyToOne
+	  @JoinColumn(name = "customer_id")
+	  private Customer customer;
+
+	
+	  
+	 
+	  
+}

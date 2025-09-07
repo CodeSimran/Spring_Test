@@ -1,0 +1,80 @@
+package org.jsp.merchantapp.controller;
+
+import org.jsp.merchantapp.dao.MerchantDao;
+import org.jsp.merchantapp.dto.Merchant;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller
+public class MerchantController {
+ @Autowired
+ private MerchantDao merchantDao;
+ @RequestMapping("/open-register")
+ public ModelAndView openRegister(ModelAndView modelAndView) {
+    modelAndView.setViewName("register");
+    modelAndView.addObject("mer",new Merchant());
+    return modelAndView;
+
+}
+ 
+ 
+ 
+ 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//	@RequestMapping("/open-register")
+//	public ModelAndView openRegister(ModelAndView modelAndView) {
+//		modelAndView.setViewName("register");
+//		modelAndView.addObject("emp", new Employee());
+//		return modelAndView;
+//	}
+//
+//	@PostMapping(value = "/save")
+//	@ResponseBody
+//	public String saveEmployee(@ModelAttribute(name = "emp") Employee employee) {
+//		employee = employeeDao.saveEmployee(employee);
+//		return "<h2>Employee saved with Id:" + employee.getId() + "</h2>";
+//	}
+//
+//	@RequestMapping("/open-update")
+//	public ModelAndView openUpdate(ModelAndView modelAndView) {
+//		modelAndView.setViewName("update");
+//		modelAndView.addObject("emp", new Employee());
+//		return modelAndView;
+//	}
+//
+//	@PostMapping(value = "/update")
+//	@ResponseBody
+//	public String updateEmployee(@ModelAttribute(name = "emp") Employee employee) {
+//		employee = employeeDao.updateEmployee(employee);
+//		if (employee != null)
+//			return "<h2>Employee with Id:" + employee.getId() + " updated</h2>";
+//		else
+//			return "<h2>Cannot Update Employee as Id is Invalid</h2>";
+//	}

@@ -1,0 +1,43 @@
+package org.jsp.merchantapp.dao;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+
+import org.jsp.merchantapp.dto.Merchant;
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class MerchantDao {
+	@Autowired
+	private EntityManager entityManager;
+	
+	public Merchant saveMerchant(Merchant merchant) {
+		EntityTransaction transaction = entityManager.getTransaction();
+		entityManager.persist(merchant);
+		transaction.begin();
+		transaction.commit();
+		return merchant;
+		
+	}
+	
+	public Merchant updateMerchant(Merchant merchant) {
+		Merchant dbMerchant = entityManager.find(Merchant.class, merchant.getId());
+		if(dbMerchant != null) {
+			dbMerchant.setName(merchant.getName());
+			dbMerchant.setPhone(merchant.getPhone());
+			dbMerchant.setEmail(merchant.getEmail());
+			dbMerchant.setGst_num(merchant.getGst_num());
+			dbMerchant.setPassword(merchant.getPassword());
+			EntityTransaction transaction = entityManager.getTransaction();
+			transaction.begin();
+			transaction.commit();
+			return dbMerchant;
+			
+		}
+		return null;
+	}
+	
+	
+	
+
+
+}

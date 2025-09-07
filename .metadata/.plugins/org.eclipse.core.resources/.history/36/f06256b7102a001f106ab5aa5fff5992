@@ -1,0 +1,5 @@
+package org.jsp.admin.controller;
+
+public class AdminController {
+
+}

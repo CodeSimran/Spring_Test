@@ -1,0 +1,5 @@
+package org.jsp.admin.dao;
+
+public class AdminDao {
+
+}

@@ -1,0 +1,60 @@
+package org.jsp.merchantapp.controller;
+
+import org.jsp.merchantapp.dao.MerchantDao;
+import org.jsp.merchantapp.dto.Merchant;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller
+public class MerchantController {
+ @Autowired
+ private MerchantDao merchantDao;
+ @RequestMapping("/open-register")
+ public ModelAndView openRegister(ModelAndView modelAndView) {
+    modelAndView.setViewName("register");
+    modelAndView.addObject("mer",new Merchant());
+    return modelAndView;
+
+}
+ 
+ @PostMapping(value = "/save")
+	@ResponseBody
+	public String saveMerchant(@ModelAttribute(name="mer") Merchant merchant) {
+	 merchant = merchantDao.saveMerchant(merchant);
+	 return "<h2>Merchant saved with Id:" + merchant.getId() + "</h2>";
+ }
+ 
+	@RequestMapping("/open-update")
+	public ModelAndView openUpdate(ModelAndView modelAndView) {
+		modelAndView.setViewName("update");
+		modelAndView.addObject("mer", new Merchant());
+		return modelAndView;
+	}
+ 
+	
+	
+	
+
+
+	@PostMapping(value = "/update")
+	@ResponseBody
+	public String updateMerchant(@ModelAttribute(name = "mer") Merchant merchant) {
+		merchant = merchantDao.updateMerchant(merchant);
+		if (merchant != null)
+			return "<h2>Merchant with Id:" + merchant.getId() + " updated</h2>";
+		else
+			return "<h2>Cannot Update Merchant as Id is Invalid</h2>";
+	}
+	
+ 
+}
+
+
+
+
+
